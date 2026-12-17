@@ -23,14 +23,26 @@ const strip = h => h.replace(/<[^>]+>/g, '');
 const main = $('#main'), nav = $('#nav'), stage = $('#stage'), stageHome = $('#stage-home');
 
 // ───────────── 3D viewer (one instance, moved between views) ─────────────
-const viewer = new Viewer($('#viewer'));
+let viewer, noGL = false;
+try { viewer = new Viewer($('#viewer')); }
+catch (e) {
+  // No WebGL (disabled, or very old device): lessons and diagrams still work.
+  noGL = true;
+  const nop = () => {};
+  viewer = { mode: 'fade', load: async () => false, availableLayers: () => [], setLayers: nop, visibleLayers: () => [],
+    setMode: nop, setFocus: nop, frame: nop, resetView: nop, resize: nop, find: () => [], loadAll: nop };
+}
 if (window.__dbg) window.viewer = viewer;
 let modelOk = false;
 const modelPromise = viewer.load().then(ok => { modelOk = ok; buildLayerChips(); route(); });
 
 function buildLayerChips() {
   const box = $('#layers');
-  if (!modelOk) { $('#nomodel').hidden = false; box.innerHTML = ''; return; }
+  if (!modelOk) {
+    $('#nomodel').hidden = false; box.innerHTML = '';
+    if (noGL) $('#nomodel').innerHTML = '3D view is not available in this browser (WebGL is off).<br><small>The lessons and diagrams still work.</small>';
+    return;
+  }
   $('#nomodel').hidden = true;
   box.innerHTML = viewer.availableLayers().map(k =>
     `<button class="chip" data-layer="${k}">${LAYER_NAMES[k] || k}</button>`).join('');

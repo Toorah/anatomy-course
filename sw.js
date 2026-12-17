@@ -1,5 +1,5 @@
 // Offline cache: app shell + models. Bump VERSION when files change.
-const VERSION = 'anatomy-v1';
+const VERSION = 'anatomy-v2';
 const SHELL = ['./', 'index.html', 'styles.css', 'icon.svg', 'manifest.webmanifest',
   'js/app.js', 'js/course.js', 'js/diagrams.js', 'js/viewer.js',
   'vendor/three/build/three.module.js', 'vendor/three/build/three.core.js',
