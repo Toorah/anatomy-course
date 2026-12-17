@@ -1,0 +1,12 @@
+{
+ "source": "Z-Anatomy (https://www.z-anatomy.com), derived from BodyParts3D. CC BY-SA 4.0",
+ "layers": {
+  "skeleton": "skeleton.glb",
+  "joints": "joints.glb",
+  "muscles": "muscles.glb",
+  "nerves": "nerves.glb",
+  "vessels": "vessels.glb",
+  "lymph": "lymph.glb",
+  "organs": "organs.glb"
+ }
+}
